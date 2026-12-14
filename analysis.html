@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skin Analysis Studio — Solène Beauty Consultation</title>
+  <meta name="description" content="Upload a facial photo or use your camera for a privacy-first simulated skin analysis and personalized skincare and makeup recommendations.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/analysis.css">
+</head>
+<body>
+  <canvas id="ambient-motion-canvas" aria-hidden="true"></canvas>
+
+  <div class="page-wrapper">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand-logo" aria-label="Solène Skin Studio Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3C7.5 8 6 12.2 6 15a6 6 0 0 0 12 0c0-2.8-1.5-7-6-12Z"/>
+          </svg>
+        </span>
+        <span>Solène</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="./index.html" class="nav-link">Home</a></li>
+          <li><a href="./analysis.html" class="nav-link active">Skin Analysis</a></li>
+          <li><a href="./index.html#about" class="nav-link">About Us</a></li>
+        </ul>
+        <a href="./analysis.html" class="btn btn-primary btn-sm">Analyze My Skin</a>
+      </nav>
+
+      <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+      <ul class="mobile-nav-links">
+        <li><a href="./index.html" class="">Home</a></li>
+        <li><a href="./analysis.html" class="active">Skin Analysis</a></li>
+        <li><a href="./index.html#about">About Us</a></li>
+      </ul>
+      <a href="./analysis.html" class="btn btn-primary" style="width:100%;">Analyze My Skin</a>
+    </div>
+  </header>
+
+    <main>
+      <section class="analysis-hero">
+        <div class="container">
+          <span class="demo-pill">Simulated Analysis Demonstration &middot; Not a Medical Diagnosis</span>
+          <h1 style="margin-top:14px;">Interactive Skin Analysis Studio</h1>
+          <p class="section-lead">
+            Upload or capture a clear facial photo, refine your skin preferences, and receive a personalized beauty report paired with products from our live catalog.
+          </p>
+
+          <div class="transparency-banner" role="note">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            </div>
+            <p>
+              <strong>Transparency &amp; Privacy Notice:</strong> This experience runs a clearly labeled <strong>client-side simulated beauty analysis engine</strong> (no clinical AI model is claimed). Your facial image stays inside your browser session, is never uploaded to external servers, and is not saved permanently when you save a report summary. For medical skin conditions, please consult a dermatologist.
+            </p>
+          </div>
+
+          <div class="workspace-grid">
+            <!-- LEFT: Photo Upload / Camera Capture -->
+            <div class="bento-card">
+              <h2 style="font-size:1.5rem;">1. Add Your Facial Photo</h2>
+              <p style="font-size:0.9rem;">Choose a clear, well-lit photo (JPG, JPEG, or PNG up to 5 MB) or capture one using your device camera.</p>
+
+              <div id="upload-error" class="state-error" role="alert" hidden style="margin-bottom:16px;"></div>
+
+              <input type="file" id="photo-file-input" accept=".jpg,.jpeg,.png,image/jpeg,image/png" hidden>
+
+              <div id="upload-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload facial image by clicking or dragging a file">
+                <div class="dropzone-icon" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+                  </svg>
+                </div>
+                <strong style="display:block; font-size:1rem; color:var(--text-main);">Drag &amp; drop a photo here</strong>
+                <span style="font-size:0.84rem; color:var(--text-muted);">Supports JPG, JPEG, PNG &middot; Max 5 MB</span>
+
+                <div class="upload-actions-row">
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-browse-photo">Browse Photo</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-open-camera">Use Camera</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-use-sample-portrait">Use Demo Portrait</button>
+                </div>
+              </div>
+
+              <div id="preview-wrapper" hidden>
+                <div class="preview-stage">
+                  <img id="preview-image" alt="Facial photo preview for skin analysis" hidden>
+                  <video id="camera-video" playsinline muted hidden></video>
+                  <div class="camera-controls" id="camera-controls" hidden>
+                    <button type="button" class="btn btn-primary btn-sm" id="btn-capture-frame">Capture Photo</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-cancel-camera">Cancel</button>
+                  </div>
+                </div>
+
+                <div class="preview-toolbar">
+                  <span id="preview-filename" style="font-size:0.84rem; color:var(--text-muted);"></span>
+                  <div style="display:flex; gap:8px;">
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-replace-photo">Replace</button>
+                    <button type="button" class="btn btn-ghost btn-sm" id="btn-remove-photo">Remove</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="guidance-card">
+                <strong style="font-size:0.88rem; color:var(--text-main);">Photo Quality Guidance</strong>
+                <ul class="guidance-list">
+                  <li><span class="guidance-check">&#10003;</span> Soft, even natural lighting</li>
+                  <li><span class="guidance-check">&#10003;</span> Front-facing, centered face</li>
+                  <li><span class="guidance-check">&#10003;</span> No heavy filters or retouching</li>
+                  <li><span class="guidance-check">&#10003;</span> Bare skin &amp; hair pulled back</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- RIGHT: Guided Characteristics & Preferences -->
+            <form class="bento-card" id="analysis-form">
+              <h2 style="font-size:1.5rem;">2. Skin Profile &amp; Preferences</h2>
+              <p style="font-size:0.9rem;">Guide the simulated analysis engine with your own observations and beauty preferences for more relevant product matches.</p>
+
+              <div class="form-group">
+                <label class="form-label" for="input-skin-type">Skin Type Classification</label>
+                <select id="input-skin-type" class="form-select">
+                  <option value="auto">Auto-Estimate via Demo Engine</option>
+                  <option value="Oily">Oily</option>
+                  <option value="Dry">Dry</option>
+                  <option value="Combination">Combination</option>
+                  <option value="Normal">Normal</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <span class="form-label">Visible Skin Concerns (Optional — Select Any)</span>
+                <div class="chip-grid">
+                  <label class="select-chip"><input type="checkbox" name="skin-concern" value="acne"><span>Acne &amp; Blemishes</span></label>
+                  <label class="select-chip"><input type="checkbox" name="skin-concern" value="dark_spots"><span>Dark Spots &amp; Hyperpigmentation</span></label>
+                  <label class="select-chip"><input type="checkbox" name="skin-concern" value="pores"><span>Visible Pores</span></label>
+                  <label class="select-chip"><input type="checkbox" name="skin-concern" value="uneven_tone"><span>Uneven Skin Tone</span></label>
+                  <label class="select-chip"><input type="checkbox" name="skin-concern" value="fine_lines"><span>Fine Lines</span></label>
+                  <label class="select-chip"><input type="checkbox" name="skin-concern" value="redness"><span>Skin Redness</span></label>
+                  <label class="select-chip"><input type="checkbox" name="skin-concern" value="dryness_oiliness"><span>Dryness &amp; Oiliness</span></label>
+                </div>
+              </div>
+
+              <div class="two-col-inputs">
+                <div class="form-group">
+                  <label class="form-label" for="input-skin-tone">Skin Tone Depth</label>
+                  <select id="input-skin-tone" class="form-select">
+                    <option value="Fair">Fair</option>
+                    <option value="Light">Light</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="Tan">Tan</option>
+                    <option value="Deep">Deep</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="input-undertone">Undertone Preference</label>
+                  <select id="input-undertone" class="form-select">
+                    <option value="Warm">Warm</option>
+                    <option value="Neutral" selected>Neutral</option>
+                    <option value="Cool">Cool</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="two-col-inputs">
+                <div class="form-group">
+                  <label class="form-label" for="input-finish">Preferred Makeup Finish</label>
+                  <select id="input-finish" class="form-select">
+                    <option value="Dewy">Dewy / Luminous</option>
+                    <option value="Satin" selected>Satin / Natural</option>
+                    <option value="Matte">Soft Matte</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="input-budget">Budget Preference</label>
+                  <select id="input-budget" class="form-select">
+                    <option value="all">All Price Ranges</option>
+                    <option value="accessible">Accessible (Under $30)</option>
+                    <option value="mid">Mid-Range ($25 – $45)</option>
+                    <option value="luxury">Studio Prestige ($38+)</option>
+                  </select>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%;">Run Simulated Skin Analysis</button>
+            </form>
+          </div>
+
+          <!-- LOADING PANEL -->
+          <div id="analysis-loading-card" class="bento-card analysis-loading" hidden style="margin-top:32px;" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            <h2 style="margin-top:16px; font-size:1.55rem;">Preparing Your Beauty Report...</h2>
+            <p style="margin-bottom:0;">Running local browser visual checks and matching your profile to our live product catalog.</p>
+            <ul class="loading-steps" id="loading-steps">
+              <li>1. Checking image lighting &amp; tone balance locally</li>
+              <li>2. Estimating simulated skin type &amp; seven concern indicators</li>
+              <li>3. Matching skincare &amp; makeup formulas from catalog</li>
+              <li>4. Assembling your personalized AM &amp; PM ritual</li>
+            </ul>
+          </div>
+
+          <!-- RESULTS DASHBOARD -->
+          <section id="results-section" class="results-section" hidden aria-live="polite">
+            <div class="results-header-bar">
+              <div>
+                <span class="demo-pill">Simulated Assessment Report &middot; Informational Only</span>
+                <h2 style="margin-top:10px; margin-bottom:4px;">Your Personalized Skin &amp; Beauty Report</h2>
+                <p id="result-mode-meta" style="margin:0; font-size:0.88rem;"></p>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                <button type="button" class="btn btn-sage btn-sm" id="btn-save-report">Save Analysis Summary</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-new-analysis">Start New Analysis</button>
+              </div>
+            </div>
+
+            <div class="results-bento-top">
+              <div class="bento-card bento-card-soft">
+                <span class="badge badge-sage">Skin Type Classification</span>
+                <div class="score-ring-wrap">
+                  <div id="result-score-ring"></div>
+                  <div>
+                    <div class="skin-type-display" id="result-skin-type">Combination Skin</div>
+                    <span style="font-size:0.82rem; color:var(--text-subtle);">Simulated visual beauty profile</span>
+                  </div>
+                </div>
+                <h3 style="font-size:1.15rem; margin-bottom:8px;">Skin Condition Summary</h3>
+                <p id="result-summary-text" style="font-size:0.93rem; margin-bottom:0;"></p>
+              </div>
+
+              <div class="bento-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:18px;">
+                  <h3 style="margin:0; font-size:1.3rem;">Visible Skin Concern Indicators</h3>
+                  <span style="font-size:0.78rem; color:var(--text-subtle);">Simulated Focus Index (0–100%)</span>
+                </div>
+                <div id="result-concerns-list"></div>
+              </div>
+            </div>
+
+            <!-- Suggested AM / PM Skincare Routine -->
+            <div class="routine-grid">
+              <div class="bento-card">
+                <span class="badge badge-beige">Morning Ritual (AM)</span>
+                <h3 style="margin-top:10px; margin-bottom:4px;">Protect &amp; Balance</h3>
+                <p style="font-size:0.86rem; margin-bottom:0;">Lightweight layering designed to hydrate and shield skin during the day.</p>
+                <ol class="routine-list" id="routine-am-list"></ol>
+              </div>
+
+              <div class="bento-card">
+                <span class="badge badge-sage">Evening Ritual (PM)</span>
+                <h3 style="margin-top:10px; margin-bottom:4px;">Cleanse &amp; Restore</h3>
+                <p style="font-size:0.86rem; margin-bottom:0;">Calming overnight recovery focused on your primary concern areas.</p>
+                <ol class="routine-list" id="routine-pm-list"></ol>
+              </div>
+            </div>
+
+            <!-- Recommended Skincare Products -->
+            <div class="recs-block">
+              <div class="section-header" style="margin-bottom:24px;">
+                <span class="eyebrow">Skincare Matches</span>
+                <h2 style="font-size:1.9rem;">Recommended Skincare Products</h2>
+                <p class="section-lead">Dynamically selected from our live product catalog based on your skin type and top focus concerns.</p>
+              </div>
+              <div class="products-grid" id="result-skincare-grid"></div>
+            </div>
+
+            <!-- Recommended Makeup Products -->
+            <div class="recs-block">
+              <div class="section-header" style="margin-bottom:24px;">
+                <span class="eyebrow eyebrow-rose">Makeup Matches</span>
+                <h2 style="font-size:1.9rem;">Recommended Makeup Products</h2>
+                <p class="section-lead">Matched to your skin type, undertone preference, and desired everyday finish.</p>
+              </div>
+              <div class="products-grid" id="result-makeup-grid"></div>
+            </div>
+          </section>
+
+          <!-- SAVED ANALYSES HISTORY -->
+          <section class="history-section">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+              <div>
+                <h2 style="font-size:1.65rem; margin-bottom:4px;">Saved Analysis Summaries</h2>
+                <p style="margin:0; font-size:0.88rem;">Stored locally in your browser. Facial images are excluded for your privacy.</p>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-history">Clear All Saved</button>
+            </div>
+            <div class="history-grid" id="saved-history-grid"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="./index.html" class="brand-logo">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 3C7.5 8 6 12.2 6 15a6 6 0 0 0 12 0c0-2.8-1.5-7-6-12Z"/>
+              </svg>
+            </span>
+            <span>Solène</span>
+          </a>
+          <p>Accessible digital beauty consultation helping you understand your skin tendencies and choose thoughtful skincare and makeup routines.</p>
+          <div class="social-row" aria-label="Social Media">
+            <a href="#footer-social" class="social-btn" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+            </a>
+            <a href="#footer-social" class="social-btn" aria-label="Pinterest">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M10 17l2-7"/><path d="M9.5 11.5c0-2 1.5-3.5 3.5-3.5 1.8 0 3 1.2 3 2.8 0 1.8-1.1 3.2-2.7 3.2-.8 0-1.4-.4-1.6-1"/></svg>
+            </a>
+            <a href="#footer-social" class="social-btn" aria-label="YouTube">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Explore</h3>
+          <ul class="footer-links">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./analysis.html">Skin Analysis</a></li>
+            <li><a href="./index.html#about">About Us</a></li>
+            <li><a href="./index.html#products">Product Catalog</a></li>
+            <li><a href="./index.html#blog">Beauty Journal</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Platform</h3>
+          <ul class="footer-links">
+            <li><a href="./index.html#how-it-works">How It Works</a></li>
+            <li><a href="./index.html#preview">Sample Report</a></li>
+            <li><a href="./admin.html">Admin Studio (Demo)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Contact Studio</h3>
+          <ul class="footer-links">
+            <li><a href="mailto:hello@soleneskin.demo">hello@soleneskin.demo</a></li>
+            <li style="color:#C7C2B9; font-size:0.9rem;">Mon – Fri, 9:00 AM – 6:00 PM</li>
+            <li style="color:#C7C2B9; font-size:0.9rem;">Digital Consultation Studio</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-disclaimer" id="footer-social">
+        <strong>Informational Beauty Disclaimer:</strong> Solène provides a simulated digital skin assessment for educational and beauty-discovery purposes only. It is <strong>not</strong> a medical diagnosis, does not claim medical-grade accuracy, and does not replace consultation with a qualified dermatologist. Product suggestions are cosmetic recommendations, not medical prescriptions. Uploaded photos are processed locally in your browser and are not permanently stored by default.
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Solène Beauty Studio. All rights reserved.</span>
+        <span>Built with Vanilla HTML5, CSS3 &amp; ES6+ JavaScript</span>
+      </div>
+    </div>
+  </footer>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.min.js"></script>
+  <script defer src="./js/data.js"></script>
+  <script defer src="./js/storage.js"></script>
+  <script defer src="./js/recommendation.js"></script>
+  <script defer src="./js/analysis-engine.js"></script>
+  <script defer src="./js/motion.js"></script>
+  <script defer src="./js/main.js"></script>
+  <script defer src="./js/analysis.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 680" role="img" aria-label="Solene editorial skincare and beauty collection">
+  <defs>
+    <linearGradient id="bgWarm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2ECE1"/>
+      <stop offset="55%" stop-color="#E9DCCB"/>
+      <stop offset="100%" stop-color="#DFD2BE"/>
+    </linearGradient>
+    <radialGradient id="glowSage" cx="25%" cy="20%" r="55%">
+      <stop offset="0%" stop-color="#A3A889" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#A3A889" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRose" cx="80%" cy="78%" r="50%">
+      <stop offset="0%" stop-color="#D98C79" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#D98C79" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glassBottle" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FAF7F2"/>
+      <stop offset="28%" stop-color="#FFFFFF"/>
+      <stop offset="72%" stop-color="#EFE8DC"/>
+      <stop offset="100%" stop-color="#DDD2C0"/>
+    </linearGradient>
+    <linearGradient id="sageBottle" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8F9574"/>
+      <stop offset="30%" stop-color="#B6BC9C"/>
+      <stop offset="75%" stop-color="#9CA282"/>
+      <stop offset="100%" stop-color="#7B8163"/>
+    </linearGradient>
+    <linearGradient id="roseBottle" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#C67865"/>
+      <stop offset="35%" stop-color="#E6A18F"/>
+      <stop offset="80%" stop-color="#D98C79"/>
+      <stop offset="100%" stop-color="#B56A57"/>
+    </linearGradient>
+    <linearGradient id="podium" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FBF8F3"/>
+      <stop offset="100%" stop-color="#E4D6C3"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#292B2A" flood-opacity="0.12"/>
+    </filter>
+    <filter id="cardShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#292B2A" flood-opacity="0.09"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="680" rx="32" fill="url(#bgWarm)"/>
+  <rect width="640" height="680" rx="32" fill="url(#glowSage)"/>
+  <rect width="640" height="680" rx="32" fill="url(#glowRose)"/>
+
+  <!-- Editorial Arch Backdrop -->
+  <path d="M120,620 L120,250 A200,200 0 0,1 520,250 L520,620 Z" fill="#F8F5EF" opacity="0.65"/>
+  <path d="M155,620 L155,265 A165,165 0 0,1 485,265 L485,620 Z" fill="none" stroke="#A3A889" stroke-opacity="0.35" stroke-width="1.5"/>
+
+  <!-- Botanical Leaf Silhouette -->
+  <g opacity="0.28" fill="#6F7657">
+    <path d="M88,160 C135,130 185,155 205,215 C150,210 105,195 88,160 Z"/>
+    <path d="M120,245 C155,210 210,220 240,275 C185,280 140,272 120,245 Z"/>
+    <path d="M555,140 C510,120 465,150 450,208 C502,202 538,180 555,140 Z"/>
+  </g>
+
+  <!-- Sculptural Pedestal -->
+  <ellipse cx="320" cy="542" rx="205" ry="38" fill="#D5C6B1" opacity="0.6"/>
+  <path d="M135,532 L135,585 A185,34 0 0,0 505,585 L505,532 Z" fill="url(#podium)"/>
+  <ellipse cx="320" cy="532" rx="185" ry="34" fill="#FCF9F4" stroke="#E5D8C5" stroke-width="1.5"/>
+
+  <!-- Left Tall Frosted Serum Bottle (Sage) -->
+  <g filter="url(#softShadow)">
+    <rect x="190" y="255" width="96" height="265" rx="26" fill="url(#sageBottle)"/>
+    <rect x="218" y="216" width="40" height="42" rx="8" fill="#E9DCCB"/>
+    <rect x="226" y="182" width="24" height="38" rx="10" fill="#292B2A"/>
+    <rect x="202" y="330" width="72" height="118" rx="8" fill="#F8F5EF" opacity="0.92"/>
+    <text x="238" y="362" text-anchor="middle" font-family="Georgia, serif" font-size="13" fill="#292B2A" letter-spacing="2">SOLÈNE</text>
+    <line x1="216" y1="374" x2="260" y2="374" stroke="#A3A889" stroke-width="1"/>
+    <text x="238" y="395" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.5" fill="#5D6158" letter-spacing="1.2">CALMING</text>
+    <text x="238" y="409" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.5" fill="#5D6158" letter-spacing="1.2">SERUM</text>
+    <text x="238" y="434" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.5" fill="#8B8D85">30 ML / 1.0 FL OZ</text>
+    <!-- Glass highlight -->
+    <rect x="202" y="268" width="12" height="235" rx="6" fill="#FFFFFF" opacity="0.28"/>
+  </g>
+
+  <!-- Center Luxury Cream Jar (Ivory Glass) -->
+  <g filter="url(#softShadow)">
+    <rect x="282" y="395" width="142" height="132" rx="24" fill="url(#glassBottle)"/>
+    <rect x="288" y="362" width="130" height="36" rx="12" fill="#D98C79"/>
+    <rect x="292" y="366" width="122" height="8" rx="4" fill="#EBB0A0" opacity="0.5"/>
+    <rect x="302" y="425" width="102" height="72" rx="8" fill="#F8F5EF" stroke="#E9DCCB" stroke-width="1"/>
+    <text x="353" y="452" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#292B2A" letter-spacing="2.2">SOLÈNE</text>
+    <text x="353" y="471" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.5" fill="#7D7C75" letter-spacing="1.3">CERAMIDE CLOUD</text>
+    <text x="353" y="485" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.5" fill="#A3A889">BARRIER CREAM</text>
+  </g>
+
+  <!-- Right Terracotta Tint / Foundation Bottle -->
+  <g filter="url(#softShadow)">
+    <rect x="412" y="302" width="76" height="218" rx="22" fill="url(#roseBottle)"/>
+    <rect x="424" y="252" width="52" height="52" rx="10" fill="#292B2A"/>
+    <rect x="424" y="362" width="52" height="98" rx="6" fill="#F8F5EF" opacity="0.93"/>
+    <text x="450" y="390" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" fill="#292B2A" letter-spacing="1.4">SOLÈNE</text>
+    <text x="450" y="412" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.5" fill="#6E6B66">SILK SKIN</text>
+    <text x="450" y="424" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.5" fill="#6E6B66">TINT SPF30</text>
+    <circle cx="450" cy="444" r="7" fill="#D98C79"/>
+    <rect x="421" y="314" width="9" height="190" rx="4.5" fill="#FFFFFF" opacity="0.25"/>
+  </g>
+
+  <!-- Floating Minimalist UI Card Top Left -->
+  <g filter="url(#cardShadow)">
+    <rect x="48" y="84" width="206" height="94" rx="18" fill="#FFFFFF" fill-opacity="0.94"/>
+    <circle cx="80" cy="118" r="16" fill="#E9DCCB"/>
+    <circle cx="80" cy="118" r="7" fill="#A3A889"/>
+    <text x="108" y="114" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#787B72" letter-spacing="0.8">SKIN PROFILE (DEMO)</text>
+    <text x="108" y="132" font-family="Georgia, serif" font-size="15" font-weight="700" fill="#292B2A">Combination</text>
+    <rect x="66" y="148" width="166" height="8" rx="4" fill="#EFEAE0"/>
+    <rect x="66" y="148" width="126" height="8" rx="4" fill="#A3A889"/>
+  </g>
+
+  <!-- Floating Minimalist UI Card Bottom Right -->
+  <g filter="url(#cardShadow)">
+    <rect x="386" y="96" width="208" height="86" rx="18" fill="#FFFFFF" fill-opacity="0.94"/>
+    <text x="406" y="124" font-family="Arial, sans-serif" font-size="10" font-weight="700" fill="#B86B58" letter-spacing="0.8">ROUTINE MATCH</text>
+    <text x="406" y="145" font-family="Georgia, serif" font-size="15" font-weight="700" fill="#292B2A">AM &amp; PM Curated</text>
+    <text x="406" y="164" font-family="Arial, sans-serif" font-size="10.5" fill="#636661">Skincare + Tone-Matched Makeup</text>
+  </g>
+</svg>

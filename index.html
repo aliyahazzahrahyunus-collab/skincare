@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solène — AI-Inspired Skin Analysis &amp; Personalized Beauty Studio</title>
+  <meta name="description" content="Understand your facial skin tendencies and discover personalized skincare and makeup routines with Solène's digital beauty consultation studio.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <canvas id="ambient-motion-canvas" aria-hidden="true"></canvas>
+
+  <div class="page-wrapper">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand-logo" aria-label="Solène Skin Studio Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3C7.5 8 6 12.2 6 15a6 6 0 0 0 12 0c0-2.8-1.5-7-6-12Z"/>
+          </svg>
+        </span>
+        <span>Solène</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="./index.html" class="nav-link active">Home</a></li>
+          <li><a href="./analysis.html" class="nav-link">Skin Analysis</a></li>
+          <li><a href="#about" class="nav-link">About Us</a></li>
+        </ul>
+        <a href="./analysis.html" class="btn btn-primary btn-sm">Analyze My Skin</a>
+      </nav>
+
+      <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Toggle navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+      <ul class="mobile-nav-links">
+        <li><a href="./index.html" class="active">Home</a></li>
+        <li><a href="./analysis.html" class="">Skin Analysis</a></li>
+        <li><a href="#about">About Us</a></li>
+      </ul>
+      <a href="./analysis.html" class="btn btn-primary" style="width:100%;">Analyze My Skin</a>
+    </div>
+  </header>
+
+    <main>
+      <!-- 1. HERO SECTION -->
+      <section class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-content reveal">
+            <span class="eyebrow">Digital Beauty Consultation</span>
+            <h1>Discover Your Skin. Find Your <span>Perfect Beauty Routine.</span></h1>
+            <p class="hero-subheadline">
+              Upload a clear facial photo or use your device camera to explore your skin type and visible concerns in minutes. Receive tailored skincare rituals and tone-matched makeup recommendations crafted around your daily preferences.
+            </p>
+            <div class="hero-actions">
+              <a href="./analysis.html" class="btn btn-primary">Start Skin Analysis</a>
+              <a href="#products" class="btn btn-secondary">Explore Products</a>
+            </div>
+            <div class="hero-trust-strip">
+              <span class="trust-item"><span class="trust-dot"></span>Informational beauty assessment (non-medical)</span>
+              <span class="trust-item"><span class="trust-dot"></span>Local-only browser privacy by default</span>
+              <span class="trust-item"><span class="trust-dot"></span>Skincare + Makeup matching</span>
+            </div>
+          </div>
+
+          <div class="hero-visual-wrap reveal">
+            <div class="hero-visual-card">
+              <img src="./assets/images/hero-editorial.svg" alt="Solène botanical serum, barrier cream, and silk skin tint editorial arrangement">
+              <div class="hero-float-badge">
+                <div>
+                  <strong>Interactive Demo Assessment</strong>
+                  <span>Simulated facial evaluation + live catalog matching</span>
+                </div>
+                <a href="./analysis.html" class="btn btn-sage btn-sm">Try Now</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ABOUT US SECTION -->
+      <section id="about" class="section section-tint">
+        <div class="container">
+          <div class="about-bento">
+            <div class="bento-card reveal">
+              <span class="eyebrow">About Solène</span>
+              <h2>Thoughtful Beauty Guidance Without the Guesswork</h2>
+              <p>
+                Choosing skincare and base makeup should feel calm and empowering—not overwhelming. Solène brings a structured digital beauty consultation straight to your browser so beginners and enthusiasts alike can make informed choices.
+              </p>
+              <p>
+                Our platform pairs a transparent, privacy-first facial assessment experience with curated skincare and makeup recommendations tailored to your skin type, visible concerns, and finish preferences.
+              </p>
+              <div class="about-pillars">
+                <div class="pillar-mini">
+                  <strong>Privacy-First by Design</strong>
+                  <p>Uploaded photos stay inside your browser session and are never stored permanently by default.</p>
+                </div>
+                <div class="pillar-mini">
+                  <strong>Honest Non-Medical Scope</strong>
+                  <p>Results are informational beauty assessments—never a medical diagnosis or clinical prescription.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="about-stat-stack">
+              <div class="bento-card bento-card-sage stat-highlight reveal">
+                <div>
+                  <span class="badge badge-sage">Built for Every Routine</span>
+                  <div class="stat-number" style="margin-top:16px;">4 Skin Types</div>
+                  <p style="margin:0;">Tailored guidance across Oily, Dry, Combination, and Normal skin profiles with 7 visible concern indicators.</p>
+                </div>
+              </div>
+              <div class="bento-card bento-card-beige stat-highlight reveal">
+                <div>
+                  <span class="badge badge-rose">Skincare + Makeup</span>
+                  <div class="stat-number" style="margin-top:16px; color:var(--accent-rose-accessible);">9 Categories</div>
+                  <p style="margin:0;">From low-pH cleansers and daily SPF to breathable foundations, concealers, powders, and lip tints.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. HOW IT WORKS -->
+      <section id="how-it-works" class="section">
+        <div class="container">
+          <div class="section-header centered reveal">
+            <span class="eyebrow">How It Works</span>
+            <h2>Three Simple Steps to Your Routine</h2>
+            <p class="section-lead">From a quick daylight photo to a complete AM/PM skincare and makeup curation in under two minutes.</p>
+          </div>
+
+          <div class="steps-grid">
+            <article class="bento-card step-card reveal">
+              <div class="step-index">01</div>
+              <h3>Upload Your Photo</h3>
+              <p>Upload a JPG or PNG portrait, capture a photo with your device camera, or explore with our studio demo portrait.</p>
+            </article>
+
+            <article class="bento-card step-card reveal">
+              <div class="step-index">02</div>
+              <h3>Analyze Your Skin</h3>
+              <p>Review an easy-to-read visual overview of your skin type classification and seven visible skin concern indicators.</p>
+            </article>
+
+            <article class="bento-card step-card reveal">
+              <div class="step-index">03</div>
+              <h3>Get Personalized Recommendations</h3>
+              <p>Discover curated skincare routines and makeup matches dynamically selected from our product catalog.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. FEATURES 3-COLUMN GRID -->
+      <section id="features" class="section section-sage-tint">
+        <div class="container">
+          <div class="section-header centered reveal">
+            <span class="eyebrow">Platform Capabilities</span>
+            <h2>Everything You Need for Confident Choices</h2>
+            <p class="section-lead">Designed with clarity, softness, and practical guidance for everyday skincare and makeup decisions.</p>
+          </div>
+
+          <div class="features-grid">
+            <article class="bento-card reveal">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="11" r="3"/><path d="M8 17c1.2-1.5 2.5-2 4-2s2.8.5 4 2"/>
+                </svg>
+              </div>
+              <h3>AI Skin Analysis</h3>
+              <p>Understand your skin type and visible skin concerns through a clear, guided digital assessment dashboard.</p>
+            </article>
+
+            <article class="bento-card reveal">
+              <div class="feature-icon rose" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2.5C8 7.5 6 11 6 14.5a6 6 0 0 0 12 0C18 11 16 7.5 12 2.5Z"/><path d="M10 15.5a2.5 2.5 0 0 0 3.5 2"/>
+                </svg>
+              </div>
+              <h3>Personalized Skincare</h3>
+              <p>Discover cleansers, serums, moisturizers, and sunscreens matched to your hydration and barrier goals.</p>
+            </article>
+
+            <article class="bento-card reveal">
+              <div class="feature-icon beige" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 4v2"/><path d="M20 12h-2"/>
+                </svg>
+              </div>
+              <h3>Makeup Matching</h3>
+              <p>Explore foundations, concealers, powders, and lip products that complement your skin tone and preferred finish.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SKIN ANALYSIS PREVIEW (CLEARLY LABELED DEMONSTRATION DATA) -->
+      <section id="preview" class="section">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="demo-pill">Sample Demonstration Data</span>
+            <h2 style="margin-top:14px;">Preview Your Skin Analysis Report</h2>
+            <p class="section-lead">Below is an illustrative sample report showing how Solène organizes your skin profile, concern indicators, and tailored product matches.</p>
+          </div>
+
+          <div class="preview-bento">
+            <div class="bento-card bento-card-soft reveal">
+              <div class="preview-profile-header">
+                <div>
+                  <span style="font-size:0.78rem; font-weight:600; text-transform:uppercase; color:var(--text-subtle); letter-spacing:0.08em;">Sample Skin Type</span>
+                  <h3 style="font-size:1.6rem; margin:4px 0 0;">Combination Skin</h3>
+                </div>
+                <span class="badge badge-sage">Demo Score: 79/100</span>
+              </div>
+
+              <p style="font-size:0.92rem; margin-bottom:22px;">
+                <strong>Condition Overview (Sample):</strong> Mild midday shine along the forehead and nose with comfortable, slightly dry cheeks. Focus areas include gentle pore care and barrier hydration.
+              </p>
+
+              <div class="metric-row">
+                <div class="metric-label"><span>Visible Pores</span><span>68% · Priority Focus</span></div>
+                <div class="progress-track"><div class="progress-fill" style="width:68%;"></div></div>
+              </div>
+              <div class="metric-row">
+                <div class="metric-label"><span>Dryness &amp; Oiliness Balance</span><span>62% · Moderate Focus</span></div>
+                <div class="progress-track"><div class="progress-fill" style="width:62%;"></div></div>
+              </div>
+              <div class="metric-row">
+                <div class="metric-label"><span>Uneven Skin Tone</span><span>49% · Moderate Focus</span></div>
+                <div class="progress-track"><div class="progress-fill" style="width:49%;"></div></div>
+              </div>
+              <div class="metric-row">
+                <div class="metric-label"><span>Skin Redness</span><span>32% · Low Focus</span></div>
+                <div class="progress-track"><div class="progress-fill" style="width:32%;"></div></div>
+              </div>
+              <div class="metric-row">
+                <div class="metric-label"><span>Fine Lines</span><span>26% · Low Focus</span></div>
+                <div class="progress-track"><div class="progress-fill" style="width:26%;"></div></div>
+              </div>
+            </div>
+
+            <div class="bento-card reveal" style="display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <span class="badge badge-rose">Dynamic Catalog Sample</span>
+                <h3 style="margin-top:12px;">Matched Skincare &amp; Makeup Picks</h3>
+                <p style="font-size:0.9rem;">Recommendations pull live from Solène's stored product catalog based on skin type, concerns, and finish.</p>
+
+                <div style="margin-top:18px;">
+                  <strong style="font-size:0.84rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--surface-sage-deep);">Skincare Recommendations (Demo)</strong>
+                  <div class="preview-recs-group" id="preview-skincare-recs"></div>
+                </div>
+
+                <div style="margin-top:20px;">
+                  <strong style="font-size:0.84rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--accent-rose-accessible);">Makeup Recommendations (Demo)</strong>
+                  <div class="preview-recs-group" id="preview-makeup-recs"></div>
+                </div>
+              </div>
+
+              <div style="margin-top:24px; padding-top:18px; border-top:1px solid var(--border-subtle); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+                <span style="font-size:0.8rem; color:var(--text-subtle);">Illustrative demonstration data only.</span>
+                <a href="./analysis.html" class="btn btn-primary btn-sm">Generate My Own Report</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. PRODUCT SHOWCASE -->
+      <section id="products" class="section section-tint">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="eyebrow">Curated Beauty Catalog</span>
+            <h2>Skincare &amp; Makeup Essentials</h2>
+            <p class="section-lead">Browse our live product collection by category. Every item powers the personalized Skin Analysis recommendation engine.</p>
+          </div>
+
+          <div class="filter-bar" id="product-filter-bar" role="group" aria-label="Filter products by category"></div>
+          <div class="products-grid" id="products-grid"></div>
+        </div>
+      </section>
+
+      <!-- 7. SOCIAL PROOF / TESTIMONIALS (CLEARLY DEMONSTRATION CONTENT) -->
+      <section id="testimonials" class="section">
+        <div class="container">
+          <div class="section-header centered reveal">
+            <span class="demo-pill">Sample Demonstration Testimonials</span>
+            <h2 style="margin-top:14px;">Loved by Everyday Routine Builders</h2>
+            <p class="section-lead">Illustrative sample feedback demonstrating how users experience the consultation flow (not verified third-party reviews).</p>
+          </div>
+
+          <div class="testimonials-grid">
+            <article class="bento-card testimonial-card reveal">
+              <p class="testimonial-quote">
+                &ldquo;I used to guess between gel creams and heavy balms. Seeing a clear breakdown for my combination T-zone helped me simplify to four gentle steps.&rdquo;
+              </p>
+              <div class="testimonial-author">
+                <div class="author-avatar" aria-hidden="true">AL</div>
+                <div>
+                  <strong>Alya Lindqvist</strong>
+                  <span>Skincare Beginner &middot; Sample Persona</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="bento-card testimonial-card reveal">
+              <p class="testimonial-quote">
+                &ldquo;Having skincare and satin-finish foundation picks together in one calm report saved me hours of researching which products pair well.&rdquo;
+              </p>
+              <div class="testimonial-author">
+                <div class="author-avatar" aria-hidden="true">MR</div>
+                <div>
+                  <strong>Maya Rinaldi</strong>
+                  <span>Daily Makeup User &middot; Sample Persona</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="bento-card testimonial-card reveal">
+              <p class="testimonial-quote">
+                &ldquo;I appreciate the upfront honesty about privacy and non-medical guidance. It feels like a thoughtful beauty consultant right on my phone.&rdquo;
+              </p>
+              <div class="testimonial-author">
+                <div class="author-avatar" aria-hidden="true">SK</div>
+                <div>
+                  <strong>Soraia Kim</strong>
+                  <span>Creative Director &middot; Sample Persona</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. MICROBLOG / BEAUTY TIPS -->
+      <section id="blog" class="section section-sage-tint">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="eyebrow">Beauty Journal</span>
+            <h2>Latest Beauty Tips &amp; Skincare Guides</h2>
+            <p class="section-lead">Practical, jargon-free articles on routines, skin types, sunscreen selection, makeup pairing, and avoiding common pitfalls.</p>
+          </div>
+
+          <div class="blog-grid" id="blog-grid"></div>
+        </div>
+      </section>
+    </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="./index.html" class="brand-logo">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 3C7.5 8 6 12.2 6 15a6 6 0 0 0 12 0c0-2.8-1.5-7-6-12Z"/>
+              </svg>
+            </span>
+            <span>Solène</span>
+          </a>
+          <p>Accessible digital beauty consultation helping you understand your skin tendencies and choose thoughtful skincare and makeup routines.</p>
+          <div class="social-row" aria-label="Social Media">
+            <a href="#footer-social" class="social-btn" aria-label="Instagram">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+            </a>
+            <a href="#footer-social" class="social-btn" aria-label="Pinterest">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M10 17l2-7"/><path d="M9.5 11.5c0-2 1.5-3.5 3.5-3.5 1.8 0 3 1.2 3 2.8 0 1.8-1.1 3.2-2.7 3.2-.8 0-1.4-.4-1.6-1"/></svg>
+            </a>
+            <a href="#footer-social" class="social-btn" aria-label="YouTube">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Explore</h3>
+          <ul class="footer-links">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./analysis.html">Skin Analysis</a></li>
+            <li><a href="./index.html#about">About Us</a></li>
+            <li><a href="./index.html#products">Product Catalog</a></li>
+            <li><a href="./index.html#blog">Beauty Journal</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Platform</h3>
+          <ul class="footer-links">
+            <li><a href="./index.html#how-it-works">How It Works</a></li>
+            <li><a href="./index.html#preview">Sample Report</a></li>
+            <li><a href="./admin.html">Admin Studio (Demo)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Contact Studio</h3>
+          <ul class="footer-links">
+            <li><a href="mailto:hello@soleneskin.demo">hello@soleneskin.demo</a></li>
+            <li style="color:#C7C2B9; font-size:0.9rem;">Mon – Fri, 9:00 AM – 6:00 PM</li>
+            <li style="color:#C7C2B9; font-size:0.9rem;">Digital Consultation Studio</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-disclaimer" id="footer-social">
+        <strong>Informational Beauty Disclaimer:</strong> Solène provides a simulated digital skin assessment for educational and beauty-discovery purposes only. It is <strong>not</strong> a medical diagnosis, does not claim medical-grade accuracy, and does not replace consultation with a qualified dermatologist. Product suggestions are cosmetic recommendations, not medical prescriptions. Uploaded photos are processed locally in your browser and are not permanently stored by default.
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Solène Beauty Studio. All rights reserved.</span>
+        <span>Built with Vanilla HTML5, CSS3 &amp; ES6+ JavaScript</span>
+      </div>
+    </div>
+  </footer>
+  </div>
+
+  <!-- Three.js loaded via a single CDN script tag (no npm/build required) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.min.js"></script>
+  <script defer src="./js/data.js"></script>
+  <script defer src="./js/storage.js"></script>
+  <script defer src="./js/recommendation.js"></script>
+  <script defer src="./js/motion.js"></script>
+  <script defer src="./js/main.js"></script>
+</body>
+</html>

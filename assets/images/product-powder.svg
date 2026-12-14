@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" role="img" aria-label="VELVET BLUR LOOSE POWDER">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7F3EC"/>
+      <stop offset="100%" stop-color="#E8DDD0"/>
+    </linearGradient>
+    <linearGradient id="pGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E9DCCB"/>
+      <stop offset="35%" stop-color="#F3E8DA"/>
+      <stop offset="100%" stop-color="#E9DCCB"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#292B2A" flood-opacity="0.13"/>
+    </filter>
+  </defs>
+  <rect width="400" height="420" rx="24" fill="url(#bg)"/>
+  <circle cx="200" cy="220" r="142" fill="#F8F5EF" opacity="0.52"/>
+  <ellipse cx="200" cy="364" rx="92" ry="15" fill="#292B2A" opacity="0.09"/>
+  <g filter="url(#sh)">
+        <circle cx="200" cy="236" r="102" fill="#292B2A"/>
+        <circle cx="200" cy="236" r="88" fill="url(#pGrad)"/>
+        <circle cx="200" cy="236" r="68" fill="#F3E8DA"/>
+        <circle cx="200" cy="236" r="68" fill="none" stroke="#F8F5EF" stroke-width="2" opacity="0.6"/>
+        <text x="200" y="226" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#292B2A" letter-spacing="2.2">SOLÈNE</text>
+        <text x="200" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.5" font-weight="700" fill="#474A46" letter-spacing="1">VELVET BLUR</text>
+        <text x="200" y="264" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.5" fill="#6D6E68">LOOSE POWDER</text>
+        </g>
+</svg>

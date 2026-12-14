@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 560" role="img" aria-label="Sample demonstration portrait illustration for skin analysis preview">
+  <defs>
+    <linearGradient id="pBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EFE9DF"/>
+      <stop offset="100%" stop-color="#DFD2C0"/>
+    </linearGradient>
+    <radialGradient id="skinTone" cx="48%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#F1CDB5"/>
+      <stop offset="68%" stop-color="#E3B699"/>
+      <stop offset="100%" stop-color="#CFA083"/>
+    </radialGradient>
+    <radialGradient id="cheekBlush" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D98C79" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#D98C79" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="480" height="560" fill="url(#pBg)"/>
+  <!-- Soft studio backdrop circle -->
+  <circle cx="240" cy="240" r="190" fill="#F8F5EF" opacity="0.55"/>
+  <!-- Hair back -->
+  <path d="M120,255 C115,130 165,72 240,72 C315,72 365,130 360,255 C356,335 338,400 325,435 L155,435 C142,400 124,335 120,255 Z" fill="#46372F"/>
+  <!-- Neck & shoulders -->
+  <path d="M202,360 L202,435 C150,445 108,478 96,560 L384,560 C372,478 330,445 278,435 L278,360 Z" fill="#DCB093"/>
+  <!-- Minimalist cream top -->
+  <path d="M100,560 C116,492 162,462 240,478 C318,462 364,492 380,560 Z" fill="#F8F5EF"/>
+  <!-- Face oval -->
+  <ellipse cx="240" cy="245" rx="96" ry="126" fill="url(#skinTone)"/>
+  <!-- Subtle natural skin zones (T-zone sheen + cheeks) -->
+  <ellipse cx="240" cy="195" rx="48" ry="26" fill="#FCE5D4" opacity="0.38"/>
+  <ellipse cx="188" cy="272" rx="34" ry="24" fill="url(#cheekBlush)"/>
+  <ellipse cx="292" cy="272" rx="34" ry="24" fill="url(#cheekBlush)"/>
+  <!-- Hair bangs / framing -->
+  <path d="M142,225 C148,132 195,98 240,98 C285,98 332,132 338,225 C318,168 286,144 240,144 C194,144 162,168 142,225 Z" fill="#46372F"/>
+  <!-- Eyebrows -->
+  <path d="M174,218 Q198,208 220,217" fill="none" stroke="#4D3B31" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M260,217 Q282,208 306,218" fill="none" stroke="#4D3B31" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Eyes -->
+  <path d="M180,242 Q198,232 216,242 Q198,250 180,242 Z" fill="#FFFFFF"/>
+  <circle cx="198" cy="241" r="6.5" fill="#4A382D"/>
+  <circle cx="200" cy="239" r="2" fill="#FFFFFF"/>
+  <path d="M178,241 Q198,230 218,241" fill="none" stroke="#362821" stroke-width="2.5" stroke-linecap="round"/>
+
+  <path d="M264,242 Q282,232 300,242 Q282,250 264,242 Z" fill="#FFFFFF"/>
+  <circle cx="282" cy="241" r="6.5" fill="#4A382D"/>
+  <circle cx="284" cy="239" r="2" fill="#FFFFFF"/>
+  <path d="M262,241 Q282,230 302,241" fill="none" stroke="#362821" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Nose -->
+  <path d="M240,238 L236,282 Q240,288 248,283" fill="none" stroke="#B68368" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Lips -->
+  <path d="M214,314 Q228,306 240,312 Q252,306 266,314 Q240,328 214,314 Z" fill="#C97E70"/>
+  <path d="M216,314 Q240,321 264,314" fill="none" stroke="#9F5A4E" stroke-width="1.2"/>
+  <!-- Subtle facial mapping guide lines (demo visual) -->
+  <g stroke="#A3A889" stroke-width="1.2" stroke-dasharray="4 5" opacity="0.65" fill="none">
+    <ellipse cx="240" cy="245" rx="112" ry="142"/>
+    <line x1="128" y1="245" x2="352" y2="245"/>
+    <line x1="240" y1="103" x2="240" y2="387"/>
+  </g>
+  <rect x="132" y="494" width="216" height="32" rx="16" fill="#292B2A" fill-opacity="0.78"/>
+  <text x="240" y="514" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#F8F5EF" letter-spacing="0.8">DEMO STUDIO PORTRAIT</text>
+</svg>

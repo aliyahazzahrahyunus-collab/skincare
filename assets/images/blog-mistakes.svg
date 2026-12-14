@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" aria-label="Five Common Skincare Mistakes">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F3EFE8"/>
+      <stop offset="100%" stop-color="#E1D9CC"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="340" rx="24" fill="url(#bg)"/>
+  
+        <circle cx="480" cy="155" r="85" fill="none" stroke="#A3A889" stroke-width="2" stroke-dasharray="6 6"/>
+        <circle cx="480" cy="155" r="52" fill="#D98C79" opacity="0.3"/>
+        <path d="M450,155 L472,177 L515,134" fill="none" stroke="#292B2A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        
+  <rect x="44" y="48" width="142" height="30" rx="15" fill="#F8F5EF" fill-opacity="0.9"/>
+  <text x="115" y="67" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="700" fill="#5D6158" letter-spacing="1.2">ESSENTIALS</text>
+  <text x="44" y="156" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#292B2A">Five Common</text>
+  <text x="44" y="200" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#292B2A">Skincare Mistakes</text>
+  <text x="44" y="276" font-family="Arial, sans-serif" font-size="12" fill="#5E605B" letter-spacing="1.4">SOLÈNE BEAUTY JOURNAL</text>
+</svg>
